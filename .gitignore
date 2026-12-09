@@ -1,0 +1,11 @@
+# Vivado-generated runs, cache and simulator output
+/.Xil/
+/fifo.cache/
+/fifo.gen/
+/fifo.hw/
+/fifo.ip_user_files/
+/fifo.runs/
+/fifo.sim/
+*.jou
+*.log
+*.str
