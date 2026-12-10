@@ -73,4 +73,14 @@ module fifo_tb;
         .clk      (clk),
         .observed (observed)
     );
+
+    task automatic apply_reset(input int unsigned cycles = 1,
+                               input fifo_request_t during_reset = '0);
+        if (cycles == 0) return;
+        wait (rst_n);
+        if (clk) @(negedge clk);
+        rst_n = 1'b0;
+        generator.drive_request(during_reset, cycles);
+        rst_n = 1'b1;
+    endtask
 endmodule
