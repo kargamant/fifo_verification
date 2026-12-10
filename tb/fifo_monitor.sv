@@ -11,6 +11,16 @@ module fifo_monitor (
     input  logic                           empty,
     output fifo_tb_pkg::fifo_observation_t observed
 );
-    // TODO: capture the request and flags entering the rising edge.
-    // Sample the response after the DUT registers have updated.
+    always @(posedge clk) begin
+        fifo_tb_pkg::fifo_observation_t sample;
+
+        sample.rst_n        = rst_n;
+        sample.request      = '{wr_en: wr_en, rd_en: rd_en, data_in: data_in};
+        sample.full_before  = full;
+        sample.empty_before = empty;
+
+        #1ps;
+        sample.response = '{data_out: data_out, full: full, empty: empty};
+        observed = sample;
+    end
 endmodule
